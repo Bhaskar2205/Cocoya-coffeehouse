@@ -29,6 +29,13 @@
   --color-veg: #1f8a3b;
   --color-nonveg: #b3261e;
   --color-egg: #c98a12;
+  /* Pink accents, used only by the ownership credit band under the footer */
+  --color-blossom: #f472b6;
+  --color-blush: #f9a8d4;
+  --color-petal: #fce7f3;
+  /* Jaipur: terracotta "Pink City" sandstone and festival marigold */
+  --color-pinkcity: #e8927c;
+  --color-marigold: #f5a524;
 
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-silk: cubic-bezier(0.65, 0, 0.35, 1);
@@ -292,6 +299,132 @@ html.lenis body {
 
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Ownership credit band (src/components/layout/site-credit.tsx)
+--------------------------------------------------------------------------- */
+@property --credit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+
+@layer components {
+  /* Pill with a slowly spinning pink → gold gradient border and a soft glow */
+  .credit-ring {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(rgb(20 10 14 / 0.92), rgb(20 10 14 / 0.92)) padding-box,
+      conic-gradient(
+          from var(--credit-angle),
+          var(--color-blossom),
+          var(--color-petal) 18%,
+          var(--color-gold) 34%,
+          var(--color-blush) 52%,
+          #c084fc 70%,
+          var(--color-blossom)
+        )
+        border-box;
+    animation: credit-spin 6s linear infinite;
+  }
+  .credit-ring::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--credit-angle),
+      var(--color-blossom),
+      var(--color-gold),
+      #c084fc,
+      var(--color-blossom)
+    );
+    filter: blur(14px);
+    opacity: 0.35;
+    transition: opacity 0.6s var(--ease-cinematic);
+  }
+  .credit-ring:hover::before,
+  .credit-ring:focus-visible::before {
+    opacity: 0.75;
+  }
+
+  /* Shimmering pink text */
+  .credit-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-blush),
+      var(--color-petal) 25%,
+      var(--color-blossom) 50%,
+      var(--color-gold) 75%,
+      var(--color-blush)
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: credit-shimmer 4s linear infinite;
+  }
+
+  .credit-sparkle {
+    filter: drop-shadow(0 0 4px rgb(244 114 182 / 0.8));
+    animation: credit-twinkle 2.6s ease-in-out infinite;
+  }
+  .credit-twinkle {
+    animation: credit-twinkle-soft 2.8s ease-in-out infinite;
+  }
+  .credit-orb {
+    animation: credit-drift 14s ease-in-out infinite alternate;
+  }
+
+  /* Jaali lattice: faint, concentrated behind the pill */
+  .credit-jaali {
+    opacity: 0.07;
+    mask-image: radial-gradient(ellipse 45% 70% at 50% 40%, #000, transparent);
+  }
+
+  /* Row of Hawa Mahal arches: fades out at both edges and glows gently */
+  .credit-arches {
+    opacity: 0.22;
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    filter: drop-shadow(0 0 6px rgb(232 146 124 / 0.6));
+    animation: credit-glow 6s ease-in-out infinite;
+  }
+}
+
+@keyframes credit-spin {
+  to { --credit-angle: 360deg; }
+}
+@keyframes credit-shimmer {
+  to { background-position: -200% center; }
+}
+@keyframes credit-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+@keyframes credit-twinkle-soft {
+  0%, 100% { opacity: 0.7; transform: scale(0.9) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(12deg); }
+}
+@keyframes credit-glow {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.32; }
+}
+@keyframes credit-drift {
+  from { transform: translate3d(-40px, 0, 0) scale(1); }
+  to { transform: translate3d(60px, 0, 0) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the sparkles visible and still rather than frozen mid-twinkle */
+  .credit-sparkle,
+  .credit-twinkle,
+  .credit-orb,
+  .credit-arches {
+    animation: none !important;
+    opacity: 0.8;
   }
 }
 
