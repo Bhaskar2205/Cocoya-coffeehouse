@@ -76,6 +76,9 @@ export const site = {
    */
   googleFeatureId: "0x396db7b61dcc9607:0xa08b097974351055" as string | null,
 
+  /** Ownership credit shown in a band beneath the footer. `null` hides it. */
+  credit: { label: "pinkcityblog.com", url: "https://pinkcityblog.com" } as { label: string; url: string } | null,
+
   /** Path to a logo file in /public (SVG or PNG). `null` = typographic wordmark. */
   logo: null as string | null,
 

@@ -82,6 +82,34 @@ export function SiteFooter() {
           <p>Brewed with care · Made for slow moments</p>
         </div>
       </div>
+
+      {site.credit && (
+        <div className="relative border-t border-foam/[0.06] bg-black/25">
+          {/* hairline glow along the top edge */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-xl bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
+          <div className="mx-auto flex max-w-[90rem] justify-center px-5 py-5 sm:px-6 lg:px-10">
+            <a
+              href={site.credit.url}
+              target="_blank"
+              rel="noopener"
+              className="group inline-flex min-h-11 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-full border border-foam/10 bg-foam/[0.03] px-5 py-2.5 text-center text-xs text-foam/60 transition-all duration-500 ease-cinematic hover:border-gold/40 hover:bg-foam/[0.06] hover:text-foam/80 focus-visible:border-gold focus-visible:outline-none active:scale-[0.98] sm:text-[0.8rem]"
+            >
+              <span aria-hidden className="size-1 rounded-full bg-gold/70 transition-colors group-hover:bg-gold" />
+              <span>The website is owned and managed by</span>
+              <span className="inline-flex items-center gap-1 font-semibold tracking-wide text-gold">
+                <span className="bg-gradient-to-r from-gold to-gold bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-px transition-[background-size] duration-500 ease-cinematic group-hover:bg-[length:100%_1px]">
+                  {site.credit.label}
+                </span>
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-3.5 transition-transform duration-500 ease-cinematic group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }
